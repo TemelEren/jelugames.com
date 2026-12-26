@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title">jelu games: we make games</title>
+  <meta name="description" data-i18n-content="desc" content="jelu games: an independent studio making mobile games and apps. we're working on our first games.">
+  <link rel="canonical" href="https://jelugames.com/">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="only light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="jelu games">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:title" content="jelu games: we make games">
+  <meta property="og:description" content="jelu games: an independent studio making mobile games and apps. we're working on our first games.">
+  <meta property="og:url" content="https://jelugames.com/">
+  <meta property="og:image" content="https://jelugames.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="jelu games logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jelugames.com/assets/share.png">
+  <script src="js/boot.js"></script>
+  <link rel="icon" href="assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/mascot.css">
+  <link rel="stylesheet" href="css/minigame.css">
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/content.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/rig.js"></script>
+  <script defer src="js/mascot.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body id="top" class="home">
+
+  <a class="skip" href="#main" data-i18n="skip">skip to content</a>
+
+  <nav aria-label="main menu" data-i18n-label="nav.label">
+    <a class="wordmark" href="#top">jelu games</a>
+    <div class="links">
+      <a href="#games" data-i18n="nav.games">games</a>
+      <a href="#about" data-i18n="nav.about">about</a>
+      <a href="#contact" data-i18n="nav.contact">contact</a>
+      <a href="#minigame" data-i18n="nav.minigame">minigame</a>
+    </div>
+    <div class="tools">
+      <button id="langBtn" type="button" lang="tr" aria-label="türkçeye geç">TR</button>
+      <button id="themeBtn" type="button" data-mode="light" aria-label="theme: light">
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+      </button>
+      <button id="soundBtn" type="button" data-on="true" aria-label="sound on, turn off">
+        <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/></svg>
+        <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.7 4.6 4.6M20.6 9.7 16 14.3"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- the quiet strip behind jelu: what scrolls up disappears under it -->
+  <div id="canopy"></div>
+
+  <!-- living logo -->
+  <div id="mascot" aria-hidden="true">
+    <div id="stage">
+      <!-- intro: the gamepad head and the j body slide in and meet. also the whole logo when JS is off -->
+      <svg id="intro" viewBox="40.18 83.76 331.12 331.12">
+        <defs>
+          <clipPath id="clipTop"><rect x="0" y="0" width="420" height="272.5"/></clipPath>
+          <clipPath id="clipBot"><rect x="0" y="271.5" width="420" height="200"/></clipPath>
+          <path id="jBody" d="M148.9 264.13C124.69 260.5 113.4 241.14 113.4 190C113.4 184.9 113.4 179.98 113.42 175.24C120.28 158.66 137.87 146.86 158.49 146.86C168.72 146.86 178.21 149.77 186 154.72C195.19 166.05 211.51 171.42 237.2 171.42C262.89 171.42 279.21 166.05 288.4 154.72C296.19 149.77 305.68 146.86 315.91 146.86C336.53 146.86 354.12 158.66 360.98 175.24C361 179.98 361 184.9 361 190C361 240.82 349.85 260.25 325.96 264.06V311.13C325.96 375.7 281.78 413.88 216.49 413.88H153.33C111.72 413.88 50.48 392.16 50.48 322.49C50.48 303.13 63.75 278.47 93.57 278.47C121.6 278.47 133.88 300.11 133.88 322.11C133.88 330.24 139.07 332.03 142.07 332.03C146.57 332.03 148.9 328.03 148.9 318.03Z"/>
+        </defs>
+        <g class="half halfTop"><path class="horn" d="M113.42 175.24C113.61 115.48 115.89 84.76 141.83 84.76C168.72 84.76 170.01 128.33 183.01 150.4C183.91 151.93 184.91 153.37 186 154.72C188.69 158.03 191.98 160.83 195.93 163.13C199.32 166.95 202.02 171.29 203.86 176H202.25C195.67 159.87 178.56 148.36 158.49 148.36C138.42 148.36 121.31 159.87 114.73 176H113.42C113.42 175.75 113.42 175.5 113.42 175.24ZM288.4 154.72C289.49 153.37 290.49 151.93 291.39 150.4C304.39 128.33 305.68 84.76 332.57 84.76C358.51 84.76 360.79 115.48 360.98 175.24C360.98 175.5 360.98 175.75 360.98 176H359.67C353.09 159.87 335.98 148.36 315.91 148.36C295.84 148.36 278.73 159.87 272.15 176H270.54C272.38 171.29 275.08 166.95 278.47 163.13C282.42 160.83 285.71 158.03 288.4 154.72Z"/><g clip-path="url(#clipTop)"><use href="#jBody"/></g></g>
+        <g class="half halfBot"><g clip-path="url(#clipBot)"><use href="#jBody"/></g></g>
+        <g class="still"><path class="face" fill-rule="evenodd" d="M174 215.5C174 200.97 185.77 189.2 200.3 189.2C214.83 189.2 226.6 200.97 226.6 215.5C226.6 230.03 214.83 241.8 200.3 241.8C185.77 241.8 174 230.03 174 215.5ZM182.1 215.5C182.1 205.45 190.25 197.3 200.3 197.3C210.35 197.3 218.5 205.45 218.5 215.5C218.5 225.55 210.35 233.7 200.3 233.7C190.25 233.7 182.1 225.55 182.1 215.5ZM186.9 215.5C186.9 208.1 192.9 202.1 200.3 202.1C207.7 202.1 213.7 208.1 213.7 215.5C213.7 222.9 207.7 228.9 200.3 228.9C192.9 228.9 186.9 222.9 186.9 215.5ZM193.1 215.5C193.1 211.52 196.32 208.3 200.3 208.3C204.28 208.3 207.5 211.52 207.5 215.5C207.5 219.48 204.28 222.7 200.3 222.7C196.32 222.7 193.1 219.48 193.1 215.5ZM247.8 215.5C247.8 200.97 259.57 189.2 274.1 189.2C288.63 189.2 300.4 200.97 300.4 215.5C300.4 230.03 288.63 241.8 274.1 241.8C259.57 241.8 247.8 230.03 247.8 215.5ZM255.9 215.5C255.9 205.45 264.05 197.3 274.1 197.3C284.15 197.3 292.3 205.45 292.3 215.5C292.3 225.55 284.15 233.7 274.1 233.7C264.05 233.7 255.9 225.55 255.9 215.5ZM260.7 215.5C260.7 208.1 266.7 202.1 274.1 202.1C281.5 202.1 287.5 208.1 287.5 215.5C287.5 222.9 281.5 228.9 274.1 228.9C266.7 228.9 260.7 222.9 260.7 215.5ZM266.9 215.5C266.9 211.52 270.12 208.3 274.1 208.3C278.08 208.3 281.3 211.52 281.3 215.5C281.3 219.48 278.08 222.7 274.1 222.7C270.12 222.7 266.9 219.48 266.9 215.5Z"/><path class="face" d="M222.31 278.91Q240.27 292.73 260.02 275.79Q261.7 274.35 263.91 274.53Q266.12 274.7 267.56 276.38Q269.01 278.06 268.83 280.27Q268.66 282.48 266.98 283.93Q240.63 306.51 215.79 287.39Q214.03 286.04 213.74 283.84Q213.46 281.65 214.81 279.89Q216.16 278.13 218.36 277.84Q220.56 277.56 222.31 278.91Z"/><path class="horn" d="M137.2 225H144V218.2C144 216.43 145.43 215 147.2 215H149.8C151.57 215 153 216.43 153 218.2V225H159.8C161.57 225 163 226.43 163 228.2V230.8C163 232.57 161.57 234 159.8 234H153V240.8C153 242.57 151.57 244 149.8 244H147.2C145.43 244 144 242.57 144 240.8V234H137.2C135.43 234 134 232.57 134 230.8V228.2C134 226.43 135.43 225 137.2 225ZM330.77 229.64C330.77 227.12 332.81 225.08 335.33 225.08C337.85 225.08 339.89 227.12 339.89 229.64C339.89 232.16 337.85 234.2 335.33 234.2C332.81 234.2 330.77 232.16 330.77 229.64ZM321.31 220.23C321.31 217.71 323.35 215.67 325.87 215.67C328.39 215.67 330.43 217.71 330.43 220.23C330.43 222.75 328.39 224.79 325.87 224.79C323.35 224.79 321.31 222.75 321.31 220.23ZM311.91 229.63C311.91 227.11 313.95 225.07 316.47 225.07C318.99 225.07 321.03 227.11 321.03 229.63C321.03 232.15 318.99 234.19 316.47 234.19C313.95 234.19 311.91 232.15 311.91 229.63ZM321.31 239.14C321.31 236.62 323.35 234.58 325.87 234.58C328.39 234.58 330.43 236.62 330.43 239.14C330.43 241.66 328.39 243.7 325.87 243.7C323.35 243.7 321.31 241.66 321.31 239.14Z"/></g>
+      </svg>
+      <svg id="logoSvg" viewBox="40.18 83.76 331.12 331.12"></svg>
+    </div>
+    <div id="bubble"><span id="bubbleText"></span></div>
+  </div>
+
+  <header class="hero">
+    <h1 class="visually-hidden">jelu games</h1>
+    <p class="tagline" data-i18n="tagline">we make games.</p>
+    <a class="hint" href="#games" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="games">
+      <h2 tabindex="-1" data-i18n="games.h">games</h2>
+      <p class="lead" data-i18n="games.lead">we're working on our first games. this is all we can say for now:</p>
+      <div class="cards">
+        <button class="card" type="button" aria-pressed="false" data-card="game">
+          <span class="kind" data-i18n="card.game">mobile game</span>
+          <span class="tease" data-i18n="card.game.tease">fits in your pocket. its name is a secret.</span>
+          <span class="stamp" data-i18n="soon">soon</span>
+        </button>
+        <button class="card" type="button" aria-pressed="false" data-card="app">
+          <span class="kind" data-i18n="card.app">mobile app</span>
+          <span class="tease" data-i18n="card.app.tease">not a game, but it has a playful heart.</span>
+          <span class="stamp" data-i18n="soon">soon</span>
+        </button>
+        <button class="card" type="button" aria-pressed="false" data-card="surprise">
+          <span class="kind" data-i18n="card.surprise">surprise</span>
+          <span class="tease" data-i18n="card.surprise.tease">don't ask jelu, he doesn't know either.</span>
+          <span class="stamp" data-i18n="soon">soon</span>
+        </button>
+      </div>
+      <div class="first">
+        <p class="line" data-i18n="first.line">be the first to hear about our first game.</p>
+        <a class="btn" href="mailto:hello@jelugames.com?subject=tell%20me%20first%20about%20your%20first%20game" data-i18n="first.btn" data-i18n-mail="mail.first">add me to the list</a>
+        <p class="small"><span data-i18n="first.note">we use your address for game news only.</span> <a href="privacy.html" data-i18n="foot.privacy">privacy</a></p>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 tabindex="-1" data-i18n="about.h">about</h2>
+      <p class="lead" data-i18n="about.p1">jelu games is a small, independent studio. phones are our main playground: we make mobile games, and mobile apps you can use every day.</p>
+      <p class="lead" data-i18n="about.p2">now and then we drop by the pc with a game for steam. one day we'd like to sit at your table too, with board and card games. few people, many dreams.</p>
+    </section>
+
+    <section id="contact">
+      <h2 tabindex="-1" data-i18n="contact.h">contact</h2>
+      <p class="lead" data-i18n="contact.lead">got an idea? or just wanted to say hi?</p>
+      <ul class="rows">
+        <li><a href="mailto:hello@jelugames.com?subject=player%3A%20i%20have%20a%20question" data-i18n-mail="mail.players">
+          <span class="who" data-i18n="contact.players">players</span>
+          <span class="what" data-i18n="contact.players.d">a question, a bug, an idea.</span>
+        </a></li>
+        <li><a href="mailto:hello@jelugames.com?subject=partnership%3A%20let's%20talk" data-i18n-mail="mail.partners">
+          <span class="who" data-i18n="contact.partners">publishers and partners</span>
+          <span class="what" data-i18n="contact.partners.d">publishing, joint projects, licensing.</span>
+        </a></li>
+        <li><a href="mailto:hello@jelugames.com?subject=press%3A%20information%20request" data-i18n-mail="mail.press">
+          <span class="who" data-i18n="contact.press">press</span>
+          <span class="what" data-i18n="contact.press.d">logo, images, interviews.</span>
+        </a></li>
+      </ul>
+      <p class="same"><span data-i18n="contact.same">it all lands in the same inbox:</span> <a class="mailbox" href="mailto:hello@jelugames.com">hello@jelugames.com</a></p>
+      <!-- names without an address stay hidden; the addresses come from the ERP (js/content.js) -->
+      <div class="socials"><a data-social="instagram">instagram</a><a data-social="tiktok">tiktok</a><a data-social="youtube">youtube</a><a data-social="x">x</a><a data-social="discord">discord</a><a data-social="linkedin">linkedin</a><a data-social="itch">itch.io</a></div>
+      <footer>
+        <p data-i18n="footer">© 2026 jelu games. our logo is alive, please be gentle.</p>
+        <div class="footLinks" role="navigation" aria-label="footer menu" data-i18n-label="foot.label">
+          <a href="privacy.html" data-i18n="foot.privacy">privacy</a>
+          <a href="terms.html" data-i18n="foot.terms">terms</a>
+          <a href="support.html" data-i18n="foot.support">support</a>
+        </div>
+      </footer>
+    </section>
+
+    <section id="minigame">
+      <h2 tabindex="-1" data-i18n="mg.h">minigame</h2>
+      <button id="jumpInBtn" class="btn" type="button" data-i18n="mg.btn">jump in</button>
+      <div id="gameBox">
+        <div id="gameHud"><span id="hudScore">0m</span> · <span data-i18n="mg.best">best</span> <span id="hudBest">0m</span></div>
+        <p id="gameHint" data-i18n="mg.hint">tap or press space to jump</p>
+        <svg id="terrainSvg" aria-hidden="true"><path id="lavaPath"/><path id="terrainPath"/><path id="spikePath"/></svg>
+        <div id="gameField" aria-hidden="true">
+          <div id="chaser">
+            <svg viewBox="0 0 100 100">
+              <g class="cloud"><circle cx="34" cy="58" r="24"/><circle cx="58" cy="44" r="28"/><circle cx="74" cy="64" r="18"/></g>
+              <circle class="ceye" cx="50" cy="46" r="6"/><circle class="ceye" cx="68" cy="52" r="5"/>
+            </svg>
+          </div>
+        </div>
+        <div id="gameOverlay">
+          <p class="ovLine" role="status"><span data-i18n="mg.score">score</span> <b id="ovScore">0m</b> · <span data-i18n="mg.best">best</span> <b id="ovBest">0m</b></p>
+          <div class="ovBtns">
+            <button id="againBtn" class="btn" type="button" data-i18n="mg.again">again</button>
+            <button id="exitBtn" class="btn" type="button" data-i18n="mg.exit">exit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

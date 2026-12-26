@@ -1,0 +1,279 @@
+/* tokens, reset and page layout */
+@font-face { font-family: "Baloo 2"; font-weight: 800; font-display: swap; src: url("../assets/fonts/baloo2-800.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400 800; font-display: swap; src: url("../assets/fonts/nunito.woff2") format("woff2"); }
+
+:root {
+  /* white, whatever the device, the browser or a page around this one prefers:
+     plain colors on purpose, no light-dark() and no prefers-color-scheme */
+  color-scheme: only light;
+  --paper: #ffffff;
+  --ink: #351321;
+  --muted: #7a6570;
+  --accent: #ea6546;
+  /* the same orange, deep enough for small text on white */
+  --accent-ink: #bc442a;
+  --body: #351321;
+  --face: #fcefdc;
+  --sun: #ffc93c;
+  --nav: 57px;   /* top bar */
+  --foot: 62px;  /* the four words at the bottom */
+  --room: clamp(124px, 27vh, 230px); /* jelu's place under the top bar */
+  --room: clamp(124px, 27svh, 230px);
+  --top: calc(var(--nav) + var(--room));
+}
+/* dark only when the visitor presses the theme button; the logo turns cream with it */
+:root[data-look="dark"] {
+  color-scheme: dark;
+  --paper: #351321;
+  --ink: #fcefdc;
+  --muted: #cdb3b1;
+  --accent-ink: #ea6546;
+  --body: #fcefdc;
+  --face: #351321;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { background: var(--paper); scroll-behavior: smooth; scroll-padding: var(--nav) 0 var(--foot); }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1rem/1.6 "Nunito", "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+::selection { background: var(--accent); color: #351321; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+:is(main, h2):focus { outline: none; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* set by the inline script when the saved language isn't the one the page is written in */
+.lang-wait [data-i18n] { visibility: hidden; }
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 110;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip:not(:focus) { transform: translateY(-80px); }
+
+/* ---------- nav: name and tools on top, four words at the bottom ---------- */
+nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--nav);
+  padding: 0 32px;
+  background: var(--paper);
+}
+nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; white-space: nowrap; }
+nav .wordmark { font: 800 1.2rem/1 "Baloo 2", "Nunito", sans-serif; letter-spacing: 0.02em; }
+nav .links {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 4.4vw, 44px);
+  height: var(--foot);
+  padding-bottom: 8px;
+  background: var(--paper);
+}
+nav .links a { font-weight: 600; text-decoration: underline transparent 3px; text-underline-offset: 7px; transition: text-decoration-color 0.2s; }
+nav .links a:is(:hover, [aria-current]) { text-decoration-color: var(--accent); }
+nav .tools { display: flex; margin-right: -12px; }
+html:not(.js) .tools { display: none; }
+nav .tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 800 0.9rem/1 "Nunito", sans-serif;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+nav .tools button:hover { opacity: 1; }
+nav .tools :focus-visible { outline-offset: -4px; border-radius: 999px; }
+.tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#themeBtn:not([data-mode="dark"]) .i-dark, #themeBtn:not([data-mode="light"]) .i-light,
+#soundBtn[data-on="false"] .i-on, #soundBtn[data-on="true"] .i-off { display: none; }
+
+/* ---------- one screen: jelu on top, four words below, the sections scroll in between ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; }
+.tagline {
+  position: absolute;
+  bottom: max(18%, calc(var(--foot) + 58px));
+  width: 100%;
+  text-align: center;
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+.hint { position: absolute; bottom: calc(var(--foot) + 6px); left: 50%; margin-left: -22px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--muted); animation: bob 2s ease-in-out infinite; }
+.hint svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes bob { 50% { transform: translateY(5px); } }
+
+/* links, the Tab key and snapping all treat the strip behind jelu as covered */
+html.js:has(.home) { scroll-padding-top: var(--top); }
+/* a swipe stops at the next section; the mouse wheel is handled in js/main.js */
+@media (pointer: coarse) { html.js:has(.home) { scroll-snap-type: y mandatory; } }
+
+#canopy { display: none; }
+.js #canopy { display: block; position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--top); background: var(--paper); transition: translate 0.35s; }
+/* the game gets the whole screen */
+[data-open="minigame"] #canopy { translate: 0 calc(-1 * var(--room)); }
+
+main { max-width: 1184px; margin: 0 auto; padding: 0 32px; }
+section { display: flex; flex-direction: column; align-items: center; padding: 6px 0 40px; text-align: center; }
+/* every section fills the space between jelu and the words, and stops there */
+.js .home { padding-bottom: var(--foot); }
+.js .home section { min-height: calc(100vh - var(--top) - var(--foot)); min-height: calc(100svh - var(--top) - var(--foot)); padding-bottom: 28px; scroll-snap-align: start; scroll-snap-stop: always; }
+.js .home #minigame { min-height: calc(100vh - var(--nav) - var(--foot)); min-height: calc(100svh - var(--nav) - var(--foot)); padding: 10px 0 12px; justify-content: center; scroll-margin-top: calc(-1 * var(--room)); margin-top: calc(-1 * var(--room)); }
+/* it starts a little under the contact section, so that it is as far away as every other one; unseen until it opens */
+.js .home #minigame { position: relative; background: var(--paper); transition: opacity 0.3s; }
+.js:not([data-open="minigame"]) .home #minigame { opacity: 0; pointer-events: none; }
+.js .home h1 { top: 0; scroll-snap-align: start; } /* the top of the page */
+
+h2 { font: 800 clamp(2.1rem, 4.6vw, 3rem)/1.15 "Baloo 2", "Nunito", sans-serif; letter-spacing: -0.01em; margin-bottom: 14px; }
+/* the underlined word at the bottom is the visible title */
+.js .home h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.lead { max-width: 560px; font-size: 1.1rem; text-wrap: pretty; }
+.lead + .lead { margin-top: 1em; }
+
+/* games: three lines; the hint opens under a line without moving the others */
+.cards { width: 100%; max-width: 480px; margin-top: 22px; }
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 16px;
+  width: 100%;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.card .kind, .rows .who { font: 800 clamp(1.4rem, 3vw, 1.9rem)/1.35 "Baloo 2", "Nunito", sans-serif; transition: color 0.2s; }
+.card .stamp { grid-area: 1 / 2; color: var(--muted); font-weight: 600; }
+.card .tease { grid-area: 2 / 1 / 3 / 3; color: var(--muted); font-size: 0.95rem; opacity: 0; visibility: hidden; transition: opacity 0.2s; }
+.card:is(.on, [aria-pressed="true"]) .kind { color: var(--accent-ink); }
+.card:is(.on, [aria-pressed="true"]) .tease { opacity: 1; visibility: visible; }
+
+/* waiting list */
+/* a game that is out: its line is always there, and its stores stand where "soon" was */
+div.card { cursor: default; }
+div.card .tease { opacity: 1; visibility: visible; }
+.card .stores { grid-area: 1 / 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; }
+.card .stores a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-ink); font-weight: 700; }
+
+.first[hidden], .tools button[hidden], .links a[hidden], main > section[hidden] { display: none; }
+.first { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 18px; margin-top: 20px; }
+.first .line { font-size: 1.15rem; font-weight: 800; }
+.first .small { flex-basis: 100%; }
+.small, .same { color: var(--muted); font-size: 0.95rem; }
+:is(.small, .same, .doc p) a { color: inherit; text-underline-offset: 4px; }
+:is(.small, .same) a { display: inline-block; padding: 6px 0; }
+:is(.small, .same, .doc p) a:hover { color: var(--accent-ink); }
+
+/* actions are underlined words */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline var(--accent) 3px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.btn:hover { color: var(--accent-ink); }
+
+/* contact */
+.rows { list-style: none; margin: 16px 0 12px; }
+.rows a { display: block; padding: 7px 12px; color: inherit; text-decoration: none; }
+.rows span { display: block; }
+.rows .what { color: var(--muted); }
+.rows a:hover .who { color: var(--accent-ink); }
+.mail {
+  display: inline-block;
+  font: 800 clamp(1.5rem, 4.4vw, 2.6rem)/1.3 "Baloo 2", "Nunito", sans-serif;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 3px solid var(--accent);
+  transition: color 0.2s;
+}
+.mail:hover { color: var(--accent-ink); }
+/* a name shows up once its link has an address */
+.socials a:not([href]), .socials:not(:has(a[href])) { display: none; }
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; }
+.socials a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.socials a:hover { color: var(--accent-ink); }
+
+footer { padding: 24px 20px calc(var(--foot) + 28px); text-align: center; font-size: 0.95rem; color: var(--muted); }
+.home footer { padding: 6px 0 0; }
+.footLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
+.footLinks a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; transition: color 0.2s; }
+.footLinks a:hover { color: var(--accent-ink); }
+
+/* ---------- privacy, terms, support ---------- */
+.doc { max-width: 700px; padding-top: calc(var(--nav) + 64px); padding-bottom: 40px; min-height: 80vh; font-size: 1.05rem; }
+.doc h1 { font: 800 clamp(2.4rem, 6vw, 3.8rem)/1.15 "Baloo 2", "Nunito", sans-serif; letter-spacing: -0.01em; text-wrap: balance; }
+.doc .date { color: var(--muted); font-size: 0.95rem; }
+.doc .lead { margin-top: 20px; font-size: 1.2rem; }
+.doc h2 { font-size: 1.6rem; margin: 44px 0 8px; letter-spacing: 0; }
+.doc h3 { font-size: 1.1rem; font-weight: 800; margin: 26px 0 4px; }
+.doc p + p { margin-top: 1em; }
+.doc .mail { margin: 20px 0 22px; }
+
+@media (max-width: 720px) {
+  :root { --nav: 52px; }
+  main { padding: 0 20px; }
+  nav { padding: 0 20px; }
+  :root { --room: clamp(160px, 27vh, 230px); --room: clamp(160px, 27svh, 230px); }
+  .doc { padding-top: calc(var(--nav) + 36px); }
+}
+/* low laptop screens: contact still fits between jelu and the words */
+@media (min-width: 721px) and (max-height: 760px) { .rows { margin: 10px 0 6px; } .rows a { padding: 4px 12px; } }
+@media (max-width: 360px) { nav .links { gap: 13px; font-size: 0.95rem; } }
+/* a phone on its side: a small jelu leaves room for the words */
+@media (max-height: 480px) {
+  :root { --room: 76px; }
+  .tagline { bottom: calc(var(--foot) + 24px); font-size: 1.1rem; }
+  .hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hint { animation: none; }
+  .js #canopy, .js .home #minigame { transition: none; }
+}

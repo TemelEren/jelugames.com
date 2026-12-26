@@ -1,0 +1,72 @@
+/* the living logo */
+#mascot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  pointer-events: none;
+  /* keep the logo centered even without JS */
+  transform: translate3d(50vw, 42vh, 0);
+}
+html:not(.js) #mascot { position: absolute; }
+@media (max-height: 480px) { html:not(.js) #stage { width: 40vmin; height: 40vmin; } }
+#stage { position: absolute; width: 52vmin; height: 52vmin; transform: translate(-50%, -50%); }
+#stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* intro halves */
+#intro { fill: var(--body); }
+#intro .horn, #intro .horn * { fill: var(--accent); }
+#intro .face { fill: var(--face); }
+.js #intro .still { display: none; }
+.js .half { transition: transform 1s cubic-bezier(0.3, 1.18, 0.4, 1); }
+.js .halfTop { transform: translateX(-1000px); }
+.js .halfBot { transform: translateX(1000px); transition-delay: 0.08s; }
+#mascot.assembled .half { transform: none; }
+#mascot.live #intro { display: none; }
+#mascot:not(.live) #logoSvg { visibility: hidden; }
+
+/* live drawing (js/rig.js) */
+#logoSvg .tut { pointer-events: auto; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#logoSvg .cubuk { touch-action: none; cursor: grab; }
+/* in the game box a tap belongs to the game */
+:is(.playing, .seated) #logoSvg .tut { pointer-events: none; }
+#logoSvg .hale { fill: var(--paper); stroke: var(--paper); stroke-width: 20; stroke-linejoin: round; }
+.kl { fill: var(--accent); stroke: var(--accent); stroke-width: 0; stroke-linejoin: round; }
+.gv { fill: var(--body); }
+.yz { fill: var(--face); }
+.ts { fill: var(--accent); }
+.isk { fill: var(--sun); }
+.yay, .im { fill: none; stroke: var(--face); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.im { stroke: var(--ink); stroke-width: 8.5; }
+.toz { fill: var(--ink); opacity: 0.3; }
+#logoSvg :is(.yz, .ts, .cubuk) { transition: opacity 0.4s; }
+#mascot:not(.faceIn) #logoSvg :is(.yz, .ts, .cubuk) { opacity: 0; }
+
+/* speech bubble */
+#bubble {
+  position: absolute;
+  min-width: 40px;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 32px));
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  border-bottom-left-radius: 3px;
+  padding: 7px 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: bottom left;
+  transition: opacity 0.25s, scale 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+#bubble.show { opacity: 1; scale: 1; }
+#bubble.quiet { visibility: hidden; opacity: 0; scale: 0.6; }
+
+/* poke particles: d-pad plus and round buttons */
+.pt { position: fixed; width: 10px; height: 10px; background: var(--accent); pointer-events: none; z-index: 60; }
+.pt.round { border-radius: 50%; }
+.pt.plus, .deco.plus { clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); }
+
+@media (prefers-reduced-motion: reduce) { .js .half { transition: none; } }

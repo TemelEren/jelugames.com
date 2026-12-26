@@ -1,0 +1,10 @@
+# app-ads.txt for jelu games (https://jelugames.com)
+# Lists who may sell ads in our mobile games and apps.
+# No game shows ads yet, so the only record is the IAB placeholder: nobody is authorized.
+placeholder.example.com, placeholder, DIRECT, placeholder
+
+# When AdMob is set up: delete the placeholder line above, remove the "# " from the line
+# below and put the real publisher ID (AdMob > Settings) in place of the zeros.
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+
+contact=hello@jelugames.com
